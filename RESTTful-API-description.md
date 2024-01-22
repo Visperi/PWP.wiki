@@ -23,27 +23,6 @@ This chapter must provide a good overview of the Web API that your group is goin
 </details>
 
 ---
-1. API overview 	1,0 	
-	
-    Description quality 	0,5 	The description is cohesive, and establishes motivation for making the API.
-	Desribed as API 	0,5 	The description clearly describes an API, as part of a larger system.
-2. Main concepts 	1,5 	
-	
-    Concepts are clear 	1,0 	The key concepts can be easily picked up from the description, and relations between them are also apparent. The concepts are described as addressable objects exposed through the API
-	
-    Diagram 	0,5 	The diagram exists and makes relations between the main concepts clear.
-3. API uses 	1,5 	
-	
-    Descriptions are clear 	1,0 	The client/service descriptions in this section are clearly written. They are described as API clients, with focus on what parts of the API they use and how. The purpose of each component is also clear.
-	
-    Client and service 	0,5 	At least one example of both human usable client, and a machine-to-machine service are provided.
-4. Related work 	1,0 	
-	
-    Description quality 	0,75 	The description classifies the API properly and explains it in terms of what it offers to clients.
-	
-    Client example 	0,25 	An example of a client that uses the API is also provided. The client is described in terms of how it interacts with the API, and what it offers to potential users. 
-
-
 <details>
 <summary>
 :heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 5 points)</strong>

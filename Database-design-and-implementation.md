@@ -110,7 +110,7 @@ This is a join table to manage the many-to-many relationship between players and
 
 
 
-![class diagram](/uploads/pwp_database.png "database diagram")
+![class diagram](./uploads/pwp_database.png "database diagram")
 
 ---
 

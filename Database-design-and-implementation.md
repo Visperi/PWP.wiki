@@ -91,7 +91,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Id|int|not null|Match identifier number|unique|PRIMARY KEY|
 |Location|string(50)|not null|Match location info|||
-|Time|int|not null|Match starting time|||
+|Time|DateTime|not null|Match starting time|||
 |Description|string(100)||Match description text|||
 |Status|int|not null, must be 0, 1 or 2|Current match status. 0=upcoming, 1=teams matched, 2=played(results given)|default=0||
 |Rating shift|int||Rating shift caused by the game result|||

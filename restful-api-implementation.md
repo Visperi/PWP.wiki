@@ -54,10 +54,10 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+| Resource name |        Resource url         |                                    Resource description                                    | Supported Methods | Implemented |
+|:-------------:|:---------------------------:|:------------------------------------------------------------------------------------------:|:-----------------:|:-----------:|
+|    Player     | /api/player/<str:username>/ |       Resource containing number of games and rating for a single player in a match        | GET, POST, DELETE |     Yes     |
+|     Match     |    /api/match/<int:id>/     | Resource containing properties of a single match, including relations to players in teams. | GET, POST, DELETE |     Yes     |
 
 ---
 
@@ -153,6 +153,11 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 :pencil2: *Write your text here*
 
+Our REST API implements addressability by having unique urls identified by resource primary key values. 
+The API does not rely on states of objects, e.g. matches, to store data. This responsibility is left to clients and 
+thus the API is stateless. The API has uniform interface, as it offers identical target urls for resources and only 
+relies on the received HTTP method when deciding actions for requests. 
+
 ---
 
 ## Extras
@@ -181,6 +186,8 @@ Write a short rationale of how URL converters are used, including your thoughts 
 ---
 
 :pencil2: *Write your text here*
+
+The API uses URL converters for matches and players.
 
 ---
 
@@ -236,11 +243,11 @@ Explain your authentication scheme here. Describe the authentication requirement
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
+|                  **Task**                   |   **Student**    | **Estimated time** |
+|:-------------------------------------------:|:----------------:|:------------------:|
+|   Planning, Match resource implementation   |    Juho Bruun    |         4h         | 
+| Planning, Schema validation, URL converters | Rainer Laaksonen |         4h         | 
+|  Planning, Player resource implementation   |  Niko Mätäsaho   |         4h         | 
 |||| 
 
 

@@ -54,10 +54,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-| Resource name |        Resource url         |                                    Resource description                                    | Supported Methods | Implemented |
-|:-------------:|:---------------------------:|:------------------------------------------------------------------------------------------:|:-----------------:|:-----------:|
-|    Player     | /api/player/<str:username>/ |       Resource containing number of games and rating for a single player in a match        | GET, POST, DELETE |     Yes     |
-|     Match     |    /api/match/<int:id>/     | Resource containing properties of a single match, including relations to players in teams. | GET, POST, DELETE |     Yes     |
+|  Resource name   |         Resource url         |                                          Resource description                                           | Supported Methods |       Implemented        |
+|:----------------:|:----------------------------:|:-------------------------------------------------------------------------------------------------------:|:-----------------:|:------------------------:|
+| PlayerCollection |        /api/players/         |             Collection of all existing Player objects combined with list of their matches.              |     GET, POST     |           Yes            |
+| MatchCollection  |        /api/matches/         |                                Collection of all existing Match objects.                                |     GET, POST     |           Yes            |
+|      Player      | /api/players/<str:username>/ | A specific Mlayer model object containing its data, including relations to games and team in each game. | GET, DELETE, POST | Partially (POST missing) |
+|      Match       |    /api/matches/<int:id>/    |    A single Match model object containing its data, including relations to players and their teams.     | GET, DELETE, POST | Partially (POST missing) |
 
 ---
 

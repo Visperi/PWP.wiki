@@ -1,8 +1,9 @@
-|**Programmable Web Project** <br/>   *Spring 2024*|
+|**Programmable Web Project** <br/>   *Spring 2025*|
 |:--------------------------------------: | 
 |****|                            
 |**Ranking API** |                          
 |Niko Mätäsaho|                         
 |Juho Bruun|                      
-|Rainer Laaksonen|                            
+|Rainer Laaksonen|
+|Aleksi Lahti|                       
 

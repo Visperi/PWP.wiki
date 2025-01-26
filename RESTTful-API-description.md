@@ -59,9 +59,11 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-This ranking API implements an ELO-based ranking system for competing solo or in teams. It does ELO based matchmaking and calculates ELO change after a game according to the results. The main functionalities are player registration, matchmaking, result registration, player editing/deletion, and ranking scoreboard fetching. The API will also provide additional statistics about games, ELO changes/history and a scoreboard. 
+This ranking API implements an ELO-based ranking system for competing solo or in teams. It does ELO based matchmaking and calculates ELO change after a game according to the results. The main functionalities are player registration, matchmaking, result registration, player editing/deletion, and ranking scoreboard fetching. The API will also provide additional statistics about games, ELO changes/history and a scoreboard.
 
-The API can be integrated into a larger web-based competitive game service for games like chess or counter-strike. The API could also be integrated straight into the game environment and be used as part of a more detailed statistics website to show players data about their performance during matches. The web page could also have an account management system and fetch stats from the ranking API to link them to a persons account.
+The motivation for creating this API is being able to create a competition platform and/or leaderboards within smaller communities that want to compete in a game of their choice. Such a system would make it possible to create eg. "Oulu University chess ranking leaderboard" or a ranking-based skill matchmaking for competitive mölkky.
+
+The API can be integrated into a larger web-based competitive game service for games like chess, counter-strike or pretty much anything. The API could also be integrated straight into the game environment and be used as part of a more detailed statistics website to show players data about their performance in matches. The web page could also have an account management system and fetch stats from the ranking API to link them to a persons account.
 
 ---
 
@@ -81,11 +83,15 @@ The API can be integrated into a larger web-based competitive game service for g
 
 ---
 
-The API contains the following data and provides the following functionalities for its users: A player's data contains their nickname, played games, won/lost games and current ELO rating. A game contains links to players from both sides, current game status (upcoming/ongoing/played) the game result and the ELO change for each player from the game. Users can register new players, users can create new games, users can join existing games, users can post the results of a played game, users can query for the current ranking scoreboard, users can query their played matches, users can create matchmade teams for an existing game, users can query additional statistics about their played games (winrate/num of played games etc.).
+The key concepts of this API are:
+- Player data and match/ranking history
+- Matches
+- Skill ranking
+- Ranking-based matchmaking
 
-Here is a diagram which shows the relations among concepts of the API.
+It contains the following data and provides the following functionalities for its users: A player's data contains their nickname, played games, won/lost games and current ELO rating. A game contains links to players from both sides, current game status (upcoming/ongoing/played) the game result and the ELO change for each player from the game. Users can register new players, users can create new games, users can join existing games, users can post the results of a played game, users can query for the current ranking scoreboard, users can query their played matches, users can create matchmade teams for an existing game, users can query additional statistics about their played games (winrate/num of played games etc.).
 
-![relation diagram](./uploads/relation_diagram.png)
+![concept diagram](/uploads/concept_diagram.png)
 
 ---
 
@@ -134,7 +140,7 @@ FACEIT API allows you to fetch player ranking score, recent activity and game st
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Writing and researching API Description|Juho Bruun|3h| 
+|Writing and researching API Description + edits based on feedback|Juho Bruun|3,5h| 
 |Writing and researching API Description|Niko Mätäsaho|3h| 
 |Writing and researching API Description|Rainer Laaksonen|3h| 
 

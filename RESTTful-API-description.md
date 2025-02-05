@@ -91,7 +91,7 @@ The key concepts of this API are:
 
 It contains the following data and provides the following functionalities for its users: A player's data contains their nickname, played games, won/lost games and current ELO rating. A game contains links to players from both sides, current game status (upcoming/ongoing/played) the game result and the ELO change for each player from the game. Users can register new players, users can create new games, users can join existing games, users can post the results of a played game, users can query for the current ranking scoreboard, users can query their played matches, users can create matchmade teams for an existing game, users can query additional statistics about their played games (winrate/num of played games etc.).
 
-![concept diagram](/uploads/concept_diagram.png)
+![concept diagram](uploads/concept_diagram.png)
 
 ---
 

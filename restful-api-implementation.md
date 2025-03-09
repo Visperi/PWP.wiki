@@ -287,7 +287,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 |                  **Task**                   |   **Student**    | **Estimated time** |
 |:-------------------------------------------:|:----------------:|:------------------:|
 | Planning, Match resource implementation, writing tests, pylint implementation | Juho Bruun |   13h    | 
-| Planning, Schema validation, URL converters | Rainer Laaksonen |         4h         | 
+| Planning, Schema validation, API tests, URL converters | Rainer Laaksonen |         8h         | 
 |  Planning, Player resource implementation   |  Niko Mätäsaho   |         4h         | 
 |||| 
 

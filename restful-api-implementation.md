@@ -80,13 +80,13 @@ A list of all resourcess. Each resource should include its URL, a short descript
   - Create a new match. On success returns Location key in headers to indicate the location for the newly created match.
 - Delete a Match object
 
-`/api/players/&lt;str:username&gt;/`
+`/api/players/str:username/`
 - GET
   - Get a Player object with `username` and the matches they were in. Each match is combined with a key `team` to indicate the team they played in.
 - POST
   - Update player data
 
-`/api/matches/&lt;int:match_id&gt;/`
+`/api/matches/int:match_id/`
 - GET
   - Get a Match object with `id` and its players. Each player is combined with key `team` to indicate which team they played in.
 - POST
@@ -167,6 +167,8 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
+The functional tests helped us find a validation issue in which the 'time' property of a match was called 'timestamp' for some reason. It also shed light on the fact that validation of the response type (response.json) was built-in to flask and our additional check was unreachable and useless. It also became evident that sqlite does not have built-in validation for most data inserted into the database, and the validation functions have to be programmatically implemented. 
+
 ---
 
 ## REST conformance
@@ -239,6 +241,12 @@ Write a short description of your JSON schemas, including key decision making fo
 
 :pencil2: *Write your text here*
 
+We have implemented json schemas for the match and player objects. 
+
+Player objects include an username, which is 1 to 32 characters long string, also used as the primary key in the database entry for players. Num of matches and rating are both positive integers, as they are used in calculations.
+
+Match objects include information for location, time, description, status, rating shift, and team scores. Location is a string that is 1 to 50 characters long. Match time is a datetime formatted string and description is an optional, max. 100 character string. The status of the game is an integer with a value of 0, 1, 2, basically an enum representing different game states (0=created, 1=ready to play, 2=played). Rating shift is a nullable integer, which can be set after the game is played, indicating the change in rating for the players involved. Team scores are positive integers, to indicate the amount points each team has accrued during the match.
+
 ---
 
 ### Caching
@@ -278,7 +286,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 ## Resources allocation
 |                  **Task**                   |   **Student**    | **Estimated time** |
 |:-------------------------------------------:|:----------------:|:------------------:|
-|   Planning, Match resource implementation   |    Juho Bruun    |         4h         | 
+| Planning, Match resource implementation, writing tests, pylint implementation | Juho Bruun |   13h    | 
 | Planning, Schema validation, URL converters | Rainer Laaksonen |         4h         | 
 |  Planning, Player resource implementation   |  Niko Mätäsaho   |         4h         | 
 |||| 

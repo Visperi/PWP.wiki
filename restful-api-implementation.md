@@ -70,27 +70,28 @@ A list of all resourcess. Each resource should include its URL, a short descript
 - POST
   - Create a new player. On success returns Location key in headers to indicate the location for the newly created player. 
   On username collision returns HTTP409 error.
-- DELETE
-  - Delete a Player object
 
 `/api/matches/`
 - GET
   - Get list of all existing matches and their players. The player data is combined with key `team` to indicate which team they played in.
 - POST
   - Create a new match. On success returns Location key in headers to indicate the location for the newly created match.
-- Delete a Match object
 
 `/api/players/str:username/`
 - GET
   - Get a Player object with `username` and the matches they were in. Each match is combined with a key `team` to indicate the team they played in.
 - POST
   - Update player data
+- DELETE
+  - Delete a Player object. On success returns HTTP204 response.
 
 `/api/matches/int:match_id/`
 - GET
   - Get a Match object with `id` and its players. Each player is combined with key `team` to indicate which team they played in.
 - POST
   - Update match data
+- DELETE
+  - Delete a Match object. On success returns HTTP204 response.
 
 ---
 

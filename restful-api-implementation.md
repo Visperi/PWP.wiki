@@ -292,7 +292,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-The API uses UUID4 Bearer token authentication. For every resource, all quests except GET requests require 
+The API uses UUID4 Bearer token authentication. For every resource, all requests except GET requests require 
 authentication. The reasoning for this decision is that anyone can fetch the existing data, but only admins with 
 API tokens can create or modify players and matches. The plan for now is to provide API tokens only 
 for selected clients and admins.

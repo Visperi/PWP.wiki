@@ -221,9 +221,21 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+The API uses URL converters for matches and players. The converters are used to fetch resource objects by their 
+primary keys, and vice versa to convert objects to resource urls based on their primary key values.
 
-The API uses URL converters for matches and players.
+- `/api/players/`
+  - Uses URL converter on POST methods when a new player is created. After the Player object creation, its username is 
+    used to generate a URL for Location header pointing to the object.
+- `/api/matches/` 
+  - Uses URL converter on POST methods when a new match is created. After the Match object creation, its ID is used to 
+    generate a URL for location header pointing to the object.
+- `/api/players/str:username/`
+  - Uses converter on all HTTP methods to fetch a Player object from the database by the username. Modifications on the 
+    object are then done based on the request HTTP method.
+- `/api/matches/int:match_id/`
+  - Uses converter on all HTTP methods to fetch a Match object from the database by the ID. Modifications on the object 
+    are then done based on the request HTTP method.
 
 ---
 

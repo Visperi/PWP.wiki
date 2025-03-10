@@ -279,21 +279,27 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-The API uses UUID4 Bearer token authentication for other than GET requests. A valid token must be provided in request 
-headers with key Authorization, such as `Authorization: Bearer this-is-my-UUID4-token`. In development, one valid UUID4 
-token is created automatically and logged into the console on application startup. For production, valid tokens can be 
-generated using module `generate_tokens.py`.
+The API uses UUID4 Bearer token authentication. For every resource, all quests except GET requests require 
+authentication. The reasoning for this decision is that anyone can fetch the existing data, but only admins with 
+API tokens can create or modify players and matches. The plan for now is to provide API tokens only 
+for selected clients and admins.
+
+A valid token must be provided in request headers with key Authorization, such as 
+`Authorization: Bearer this-is-my-UUID4-token`. In development, one valid UUID4 token is created automatically and 
+logged into the console on application startup. For production, valid tokens can be generated using module 
+`generate_tokens.py`.
 
 The authentication system includes module `auhentication.py` for the actual authentication and `secret_models.py` for 
 an `ApiToken` model storing the actual tokens and satellite data. `ApiToken` objects are stored in a separate database, 
 `secret.db`.
 
-Module `authentication.py`, specifically class `Keyring`, is responsible for handling the API tokens. It has an internal 
-dictionary of the existing API tokens for faster lookups and to avoid database queries for every API request. On 
-application startup a `Keyring` object is initialized and existing API tokens are read from the aforementioned database 
-into the keyring. The keyring is capable of creating new tokens, updating existing ones and deleting saved tokens 
-through methods `create_token`, `update_token` and `delete_token`. When handling the API tokens through these methods, 
-they are also modified in the database and in the internal dictionary.
+Module `authentication.py`, specifically class `Keyring`, is responsible for handling the API tokens. Function 
+`verify_token` compares provided API tokens against the keyring tokens where authentication is required. The keyring 
+has an internal dictionary of the existing API tokens for faster lookups and to avoid database queries for every API 
+request. On application startup a `Keyring` object is initialized and existing API tokens are read from the 
+aforementioned database into the keyring. The keyring is capable of creating new tokens, updating existing ones and 
+deleting saved tokens through methods `create_token`, `update_token` and `delete_token`. When handling the API tokens 
+through these methods, they are also modified in the database and in the internal dictionary.
 
 ---
 

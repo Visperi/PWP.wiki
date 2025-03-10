@@ -279,7 +279,21 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+The API uses UUID4 Bearer token authentication for other than GET requests. A valid token must be provided in request 
+headers with key Authorization, such as `Authorization: Bearer this-is-my-UUID4-token`. In development, one valid UUID4 
+token is created automatically and logged into the console on application startup. For production, valid tokens can be 
+generated using module `generate_keys.py`.
+
+The authentication system includes module `auhentication.py` for the actual authentication and `secret_models.py` for 
+an `ApiToken` model storing the actual tokens and satellite data. `ApiToken` objects are stored in a separate database, 
+`secret.db`.
+
+Module `authentication.py`, specifically class `Keyring`, is responsible for handling the API keys. It has an internal 
+dictionary of the existing API tokens for faster lookups and to avoid database queries for every API request. On 
+application startup a `Keyring` object is initialized and existing API keys are read from the aforementioned database 
+into the keyring. The keyring is capable of creating new tokens, updating existing ones and deleting saved tokens 
+through methods `create_key`, `update_key` and `delete_key`. When handling the API keys through these methods, they are 
+also modified in the database and in the internal dictionary.
 
 ---
 

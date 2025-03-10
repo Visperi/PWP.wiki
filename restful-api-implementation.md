@@ -284,11 +284,11 @@ Explain your authentication scheme here. Describe the authentication requirement
 ---
 
 ## Resources allocation
-|                  **Task**                   |   **Student**    | **Estimated time** |
-|:-------------------------------------------:|:----------------:|:------------------:|
-| Planning, Match resource implementation, writing tests, pylint implementation | Juho Bruun |   13h    | 
-| Planning, Schema validation, API tests, URL converters | Rainer Laaksonen |         8h         | 
-|  Planning, Player resource implementation   |  Niko Mätäsaho   |         4h         | 
-|||| 
+|                                     **Task**                                     |   **Student**    | **Estimated time** |
+|:--------------------------------------------------------------------------------:|:----------------:|:------------------:|
+|  Planning, Match resource implementation, writing tests, pylint implementation   | Juho Bruun |        13h         | 
+|              Planning, Schema validation, API tests, URL converters              | Rainer Laaksonen |         8h         | 
+| Planning, Player resource implementation, authentication implementation and tests |  Niko Mätäsaho   |        16h         | 
+|                                                                                  ||                    | 
 
 

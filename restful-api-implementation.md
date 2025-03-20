@@ -54,12 +54,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name   |            Resource url            |                                          Resource description                                           | Supported Methods |       Implemented        |
-|:----------------:|:----------------------------------:|:-------------------------------------------------------------------------------------------------------:|:-----------------:|:------------------------:|
-| PlayerCollection |           /api/players/            |             Collection of all existing Player objects combined with list of their matches.              |     GET, POST     |           Yes            |
-| MatchCollection  |           /api/matches/            |                                Collection of all existing Match objects.                                |     GET, POST     |           Yes            |
-|      Player      | /api/players/&lt;str:username&gt;/ | A specific Player model object containing its data, including relations to games and team in each game. | GET, DELETE, POST | Partially (POST missing) |
-|      Match       |   /api/matches/&lt;int:id&gt;>/    |    A single Match model object containing its data, including relations to players and their teams.     | GET, DELETE, POST | Partially (POST missing) |
+|  Resource name   |            Resource url            |                                          Resource description                                           | Supported Methods | Implemented |
+|:----------------:|:----------------------------------:|:-------------------------------------------------------------------------------------------------------:|:-----------------:|:-----------:|
+| PlayerCollection |           /api/players/            |             Collection of all existing Player objects combined with list of their matches.              |     GET, POST     |     Yes     |
+| MatchCollection  |           /api/matches/            |                                Collection of all existing Match objects.                                |     GET, POST     |     Yes     |
+|      Player      | /api/players/&lt;str:username&gt;/ | A specific Player model object containing its data, including relations to games and team in each game. | GET, DELETE, PUT  |     Yes     |
+|      Match       |   /api/matches/&lt;int:id&gt;>/    |    A single Match model object containing its data, including relations to players and their teams.     | GET, DELETE, PUT  |     Yes     |
 
 ### Resource usage
 
@@ -80,16 +80,16 @@ A list of all resourcess. Each resource should include its URL, a short descript
 `/api/players/str:username/`
 - GET
   - Get a Player object with `username` and the matches they were in. Each match is combined with a key `team` to indicate the team they played in.
-- POST
-  - Update player data
+- PUT
+  - Update a Player object with given username. All fields are required in the payload. The field values are assigned to the Player object after validation. 
 - DELETE
   - Delete a Player object. On success returns HTTP204 response.
 
 `/api/matches/int:match_id/`
 - GET
   - Get a Match object with `id` and its players. Each player is combined with key `team` to indicate which team they played in.
-- POST
-  - Update match data
+- PUT
+  - Update a Match object with given ID. All fields except ID are required in the payload. The field values are assigned to the Match object after validation.
 - DELETE
   - Delete a Match object. On success returns HTTP204 response.
 

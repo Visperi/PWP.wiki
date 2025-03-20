@@ -67,20 +67,20 @@ A list of all resourcess. Each resource should include its URL, a short descript
 - GET
   - Get list of all existing players and their games. The games are combined with key `team` indicating which team they played in. Query parameter 
   `include_matches` with boolean value can be used to enable/disable querying the game data (default: True).
-- POST
+- POST *(Requires authentication)*
   - Create a new player. On success returns Location key in headers to indicate the location for the newly created player. 
   On username collision returns HTTP409 error.
 
 `/api/matches/`
 - GET
   - Get list of all existing matches and their players. The player data is combined with key `team` to indicate which team they played in.
-- POST
+- POST *(Requires authentication)*
   - Create a new match. On success returns Location key in headers to indicate the location for the newly created match.
 
 `/api/players/str:username/`
 - GET
   - Get a Player object with `username` and the matches they were in. Each match is combined with a key `team` to indicate the team they played in.
-- PUT
+- PUT *(Requires authentication)*
   - Update a Player object with given username. All fields are required in the payload. The field values are assigned to the Player object after validation. 
 - DELETE
   - Delete a Player object. On success returns HTTP204 response.
@@ -88,9 +88,9 @@ A list of all resourcess. Each resource should include its URL, a short descript
 `/api/matches/int:match_id/`
 - GET
   - Get a Match object with `id` and its players. Each player is combined with key `team` to indicate which team they played in.
-- PUT
+- PUT *(Requires authentication)*
   - Update a Match object with given ID. All fields except ID are required in the payload. The field values are assigned to the Match object after validation.
-- DELETE
+- DELETE *(Requires authentication)*
   - Delete a Match object. On success returns HTTP204 response.
 
 ---
@@ -321,7 +321,7 @@ through these methods, they are also modified in the database and in the interna
 |:--------------------------------------------------------------------------------:|:----------------:|:------------------:|
 |  Planning, Match resource implementation, writing tests, pylint implementation   | Juho Bruun |        13h         | 
 |              Planning, Schema validation, API tests, URL converters              | Rainer Laaksonen |         8h         | 
-| Planning, Player resource implementation, authentication implementation and tests |  Niko Mätäsaho   |        16h         | 
+| Planning, Player resource implementation, authentication implementation and tests |  Niko Mätäsaho   |        17h         | 
 |                                                                                  ||                    | 
 
 

@@ -299,8 +299,8 @@ for selected clients and admins.
 
 A valid token must be provided in request headers with key Authorization, such as 
 `Authorization: Bearer this-is-my-UUID4-token`. In development, one valid UUID4 token is created automatically and 
-logged into the console on application startup. For production, valid tokens can be generated using module 
-`generate_tokens.py`.
+logged into the console on application startup. For production, the first token can be generated using module 
+`generate_tokens.py`. For later tokens the keyring can be utilized directly.
 
 The authentication system includes module `auhentication.py` for the actual authentication and `secret_models.py` for 
 an `ApiToken` model storing the actual tokens and satellite data. `ApiToken` objects are stored in a separate database, 

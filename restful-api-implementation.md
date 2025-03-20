@@ -82,7 +82,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
   - Get a Player object with `username` and the matches they were in. Each match is combined with a key `team` to indicate the team they played in.
 - PUT *(Requires authentication)*
   - Update a Player object with given username. All fields are required in the payload. The field values are assigned to the Player object after validation. 
-- DELETE
+- DELETE *(Requires authentication)*
   - Delete a Player object. On success returns HTTP204 response.
 
 `/api/matches/int:match_id/`

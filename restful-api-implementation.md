@@ -302,7 +302,7 @@ A valid token must be provided in request headers with key Authorization, such a
 logged into the console on application startup. For production, the first token can be generated using module 
 `generate_tokens.py`. For later tokens the keyring can be utilized directly.
 
-The authentication system includes module `auhentication.py` for the actual authentication and `secret_models.py` for 
+The authentication system includes module `authentication.py` for the actual authentication and `secret_models.py` for 
 an `ApiToken` model storing the actual tokens and satellite data. `ApiToken` objects are stored in a separate database, 
 `secret.db`.
 

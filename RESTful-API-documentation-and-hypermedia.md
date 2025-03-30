@@ -97,9 +97,7 @@ For all resources you must cover:
 
 ---
 
-
-:pencil2: <em>Put the link to your API documentation here</em>
-
+[Api specification](uploads/openapi_specification.yaml)
 
 ---
 

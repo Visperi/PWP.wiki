@@ -1,0 +1,351 @@
+openapi: 3.0.4
+info:
+  title: Ranking API
+  version: 1.0.0
+  description: |
+    An API for a custom ranked league.
+    Includes match data, player data and
+    season data, logically grouped.
+  license:
+    name: GNU GPL v3.0
+    url: https://www.gnu.org/licenses/gpl-3.0.html#license-text
+servers:
+  - url: /api
+tags:
+  - name: season
+    description: Season containing matches
+  - name: match
+    description: Match containing players
+  - name: player
+    description: Player containing matches played by them
+paths:
+  /seasons/:
+    get:
+      tags:
+        - season
+      summary: Get all seasons including matches and players in them.
+      responses:
+        '200':
+          description: Successful fetch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Season'
+    post:
+      tags:
+        - season
+      security:
+      - Bearer: []
+      summary: Create a new season object
+      requestBody:
+        description: Create a new season in the database
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Season'
+        required: true
+      responses:
+        '201':
+          description: Season created successfully
+          headers:
+            Location:
+              description: Created resource location
+              schema:
+                type: string
+        '400':
+          description: Invalid data provided in request
+  /seasons/{season}/:
+    parameters:
+    - $ref: '#/components/parameters/season'
+    get:
+      tags:
+        - season
+      summary: Get a specific season including the matches attributed to it.
+      responses:
+        '200':
+          description: Successful fetch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Season'
+    delete:
+      tags:
+        - season
+      security:
+      - Bearer: []
+      summary: Delete a specific season.
+      responses:
+        '204':
+          description: Successful deletion
+    put:
+      tags:
+        - season
+      security:
+      - Bearer: []
+      summary: Update a specific existing season.
+      requestBody:
+        description: Update an existing season.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Season'
+        required: true
+      responses:
+        '200':
+          description: Successfully updated season
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Season'
+        '400':
+          description: Invalid data in request
+  /matches/:
+    get:
+      tags:
+        - match
+      summary: Get all matches including the players in them.
+      responses:
+        '200':
+          description: Successful fetch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Match'
+    post:
+      tags:
+        - match
+      security:
+      - Bearer: []
+      summary: Create a new match.
+      requestBody:
+        description: Create a new match in the database.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Match'
+      responses:
+        '201':
+          description: Successfully created.
+          headers:
+            Location:
+              description: Created resource location
+              schema:
+                type: string
+        '400':
+          description: Invalid data in request.
+  /matches/{match}/:
+    parameters:
+    - $ref: '#/components/parameters/match'
+    get:
+      tags:
+      - match
+      summary: Get a specific match including the players associated with it.
+      responses:
+        '200':
+          description: Successful fetch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Match'
+    delete:
+      tags:
+      - match
+      security:
+      - Bearer: []
+      summary: Delete a specific match
+      responses:
+        '204':
+          description: Successful deletion
+    put:
+      tags:
+      - match
+      security:
+      - Bearer: []
+      summary: Update a specific match
+      requestBody:
+        description: Update an existing match.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Match'
+      responses:
+        '200':
+          description: Successfully updated match
+        '400':
+          description: Invalid data in request
+  /players/:
+    get:
+      tags:
+        - player
+      summary: Get all players including the matches they've participated in.
+      responses:
+        '200':
+          description: Successful fetch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
+    post:
+      tags:
+        - player
+      security:
+      - Bearer: []
+      summary: Create a new player
+      requestBody:
+        description: Create a new player
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Player'
+      responses:
+        '200':
+          description: Successful creation
+          headers:
+            Location:
+              description: Created resource location
+              schema:
+                type: string
+        '400':
+          description: Invalid data in request JSON
+  /players/{player}/:
+    parameters:
+    - $ref: '#/components/parameters/player'
+    get:
+      tags:
+      - player
+      summary: Get a specific player including matches they participated in.
+      responses:
+        '200':
+          description: Successful fetch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
+    delete:
+      tags:
+      - player
+      security:
+      - Bearer: []
+      summary: Delete a specific player
+      responses:
+        '204':
+          description: Successful deletion
+    put:
+      tags:
+      - player
+      security:
+      - Bearer: []
+      summary: Update existing player data
+      requestBody:
+        description: Update an existing player.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Player'
+      responses:
+        '200':
+          description: Successful update
+        '400':
+          description: Invalid data in request JSON
+components:
+  securitySchemes:
+    Bearer:
+      type: apiKey
+      name: Authorization
+      in: header
+  parameters:
+    player:
+      description: Selected player's unique username
+      in: path
+      name: player
+      required: true
+      schema:
+        type: string
+    match:
+      description: Selected match's unique id
+      in: path
+      name: match
+      required: true
+      schema:
+        type: integer
+    season:
+      description: Selected season's unique id
+      in: path
+      name: season
+      required: true
+      schema:
+        type: integer
+  schemas:
+    Season:
+      type: object
+      properties:
+        end_date:
+          description: Season end date
+          format: date-time
+          type: string
+        starting_date:
+          description: Season starting date
+          format: date-time
+          type: string
+      required:
+      - starting_date
+      - end_date
+    Match:
+      type: object
+      properties:
+        description:
+          anyOf:
+          - maxLength: 100
+            type: string
+          description: Optional description, e.g. hashtag for the game
+        location:
+          description: Physical location of the game
+          maxLength: 50
+          minLength: 1
+          type: string
+        rating_shift:
+          anyOf:
+          - type: integer
+          description: Rating shift for the teams after finishing the game. Negative for
+            losing team.
+        season_id:
+          description: Id of the season the game was played on
+          type: integer
+        status:
+          description: On-going status of the game
+          maximum: 2
+          minimum: 0
+          type: integer
+        team1_score:
+          description: Team 1 score in the game
+          minimum: 0
+          type: integer
+        team2_score:
+          description: Team 2 score in the game
+          minimum: 0
+          type: integer
+        time:
+          description: UTC timestamp for the game starting time
+          format: date-time
+          type: string
+      required:
+      - location
+      - time
+    Player:
+      type: object
+      properties:
+        num_of_matches:
+          description: Number of played matches
+          minimum: 0
+          type: integer
+        rating:
+          description: Current rating of the player
+          minimum: 0
+          type: integer
+        username:
+          description: The users' name
+          maxLength: 32
+          minLength: 1
+          type: string
+      required:
+      - username

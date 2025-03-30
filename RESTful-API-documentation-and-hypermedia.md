@@ -62,7 +62,7 @@ Include a state diagram of your application, with all the application states. Ea
 
 ---
 
-:pencil2: *Draw here your state machine diagram*
+<img src="uploads/state_diagram.png"></img>
 
 ---
 

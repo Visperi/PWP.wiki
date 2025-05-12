@@ -59,9 +59,9 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-This ranking API implements an ELO-based ranking system for competing solo or in teams. It does ELO based matchmaking and calculates ELO change after a game according to the results. The main functionalities are player registration, matchmaking, result registration, player editing/deletion, and ranking scoreboard fetching. The API will also provide additional statistics about games, ELO changes/history and a scoreboard.
+This ranking API implements an skill-based ranking system for competing solo or in teams. It does ranking based matchmaking and calculates ranking point change after a game according to the results. The main functionalities are player registration, matchmaking, result registration, player editing/deletion, and ranking scoreboard fetching. The API will also provide additional statistics about games, ranking changes/history and a scoreboard.
 
-The motivation for creating this API is being able to create a competition platform and/or leaderboards within smaller communities that want to compete in a game of their choice. Such a system would make it possible to create eg. "Oulu University chess ranking leaderboard" or a ranking-based skill matchmaking for competitive mölkky.
+The motivation for creating this API is being able to create a competition platform and/or leaderboards within smaller communities that want to compete in a game of their choice. Such a system would make it possible to create eg. "Oulu University chess ranking leaderboard" or a ranking-based skill matchmaking for competitive mölkky. 
 
 The API can be integrated into a larger web-based competitive game service for games like chess, counter-strike or pretty much anything. The API could also be integrated straight into the game environment and be used as part of a more detailed statistics website to show players data about their performance in matches. The web page could also have an account management system and fetch stats from the ranking API to link them to a persons account.
 
@@ -86,10 +86,10 @@ The API can be integrated into a larger web-based competitive game service for g
 The key concepts of this API are:
 - Player data and match/ranking history
 - Matches
-- Skill ranking
+- Skill ranking (Number representing the player's skill level. The higher the number, more skill the player has. Ranking points can be gained from wins and lost from losses.)
 - Ranking-based matchmaking
 
-It contains the following data and provides the following functionalities for its users: A player's data contains their nickname, played games, won/lost games and current ELO rating. A game contains links to players from both sides, current game status (upcoming/ongoing/played) the game result and the ELO change for each player from the game. Users can register new players, users can create new games, users can join existing games, users can post the results of a played game, users can query for the current ranking scoreboard, users can query their played matches, users can create matchmade teams for an existing game, users can query additional statistics about their played games (winrate/num of played games etc.).
+It contains the following data and provides the following functionalities for its users: A player's data contains their nickname, played games, won/lost games and current skill ranking. A game contains links to players from both sides, current game status (upcoming/ongoing/played) the game result and the ranking point change for each player from the game. Users can register new players, users can create new games, users can join existing games, users can post the results of a played game, users can query for the current ranking scoreboard, users can query their played matches, users can create matchmade teams for an existing game, users can query additional statistics about their played games (winrate/num of played games etc.).
 
 ![concept diagram](uploads/concept_diagram.png)
 
@@ -109,10 +109,11 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-A (human) client has the ability to register a new player, create games, post game results and query game results and statistics via a web application with this API implemented.  
+A (human) client has the ability to register a new player, create games, post game results and query game results and statistics via a web application with this API implemented. 
 
 Another system can query the API for statistics and present them in some meaningful way or maybe provide a Graphical User Interface for doing API functionalities. A third-party bot could also be set up to manage games.
 
+This service could be set up to serve a community of people competing in a localized setting for statistic and leaderboard purposes.
 
 ## Related work
 <details>
@@ -134,6 +135,7 @@ An example of a similiar style API or service would be FACEIT.com, which is a th
 
 FACEIT API allows you to fetch player ranking score, recent activity and game statistics. It also allows retrieving recent matches and teammates information from recent matches. It can also be integrated into most video games via some functionalities that are hidden behind their developer program.
 
+FACEIT follows rest principles by adhering to the client-server model, providing a uniform interface, and being stateless.
 ---
 
 

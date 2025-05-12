@@ -52,7 +52,6 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 ---
 
-:pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
 |  Resource name   |            Resource url            |                                          Resource description                                           | Supported Methods | Implemented |
 |:----------------:|:----------------------------------:|:-------------------------------------------------------------------------------------------------------:|:-----------------:|:-----------:|
@@ -60,10 +59,17 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | MatchCollection  |           /api/matches/            |                                Collection of all existing Match objects.                                |     GET, POST     |     Yes     |
 |      Player      | /api/players/&lt;str:username&gt;/ | A specific Player model object containing its data, including relations to games and team in each game. | GET, DELETE, PUT  |     Yes     |
 |      Match       |   /api/matches/&lt;int:id&gt;>/    |    A single Match model object containing its data, including relations to players and their teams.     | GET, DELETE, PUT  |     Yes     |
+|      Season      |   /api/seasons/&lt;int:id&gt;>/    |    A single Season model object containing its data, including relations to matches.      			  | GET, DELETE, PUT  |     Yes     |
+| SeasonCollection |          /api/seasons/             |    Collection of all seasons, with possibility of included matches.     								  |     GET, POST     |     Yes     |
+|MatchPlayerRelationItem|/api/matches/<int:match_id>/add_player/|    						Add a player to a match     								          |     POST          |     Yes     |
+|MatchPlayerRelationItem|/api/matches/<int:match_id>/<str:username>/|         			Edit a player's team affiliation in a matchplayerrelation				  |     PUT           |     Yes     |
+
+
+
 
 ### Resource usage
 
-`/api/players`
+`/api/players/`
 - GET
   - Get list of all existing players and their games. The games are combined with key `team` indicating which team they played in. Query parameter 
   `include_matches` with boolean value can be used to enable/disable querying the game data (default: True).
@@ -92,6 +98,28 @@ A list of all resourcess. Each resource should include its URL, a short descript
   - Update a Match object with given ID. All fields except ID are required in the payload. The field values are assigned to the Match object after validation.
 - DELETE *(Requires authentication)*
   - Delete a Match object. On success returns HTTP204 response.
+
+`/api/seasons/`
+- GET
+	- Get list of all existing seasons and the games affiliated with them.
+- POST *(Requires authentication)*
+	- Create a new season. On success returns Location key in headers to indicate the location for the newly created season.
+
+`/api/seasons/int:season_id/`
+- GET
+	- Get a specific season based on season id.
+- DELETE *(Requires authentication)*
+	- Delete a specific season based on season id.
+- PUT *(Requires authentication)*
+	- Update a specific season based on season id. The updated season object needs to be supplied as a request body.
+
+`/api/matches/int:match_id/add_player/`
+- POST
+	- Create a MatchPlayerRelation object, effectively making the player join a game. The player's name needs to be supplied in the message body in the username field.
+
+`/api/matches/int:match_id/str:username/`
+- PUT
+	- Edit a created MatchPlayerRelation object, effectively changing the team assigned to a player. The new team for the player need to be supplied in the message body in the team field.
 
 ---
 
@@ -166,7 +194,6 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
 The functional tests helped us find a validation issue in which the 'time' property of a match was called 'timestamp' for some reason. It also shed light on the fact that validation of the response type (response.json) was built-in to flask and our additional check was unreachable and useless. It also became evident that sqlite does not have built-in validation for most data inserted into the database, and the validation functions have to be programmatically implemented. 
 
@@ -186,8 +213,6 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 </details>
 
 ---
-
-:pencil2: *Write your text here*
 
 Our REST API implements addressability by having unique urls identified by resource primary key values. 
 The API does not rely on states of objects, e.g. matches, to store data. This responsibility is left to clients and 
@@ -230,13 +255,18 @@ primary keys, and vice versa to convert objects to resource urls based on their 
 - `/api/matches/` 
   - Uses URL converter on POST methods when a new match is created. After the Match object creation, its ID is used to 
     generate a URL for location header pointing to the object.
+- `/api/seasons/` 
+  - Uses URL converter on POST methods when a new season is created. After the Season object creation, its ID is used to 
+    generate a URL for location header pointing to the object.
 - `/api/players/str:username/`
   - Uses converter on all HTTP methods to fetch a Player object from the database by the username. Modifications on the 
     object are then done based on the request HTTP method.
 - `/api/matches/int:match_id/`
   - Uses converter on all HTTP methods to fetch a Match object from the database by the ID. Modifications on the object 
     are then done based on the request HTTP method.
-
+- `/api/matches/int:season_id/`
+  - Uses converter on all HTTP methods to fetch a Season object from the database by the ID. Modifications on the object 
+    are then done based on the request HTTP method.
 ---
 
 ### Schema Validation
@@ -252,13 +282,13 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
-
 We have implemented json schemas for the match and player objects. 
 
 Player objects include an username, which is 1 to 32 characters long string, also used as the primary key in the database entry for players. Num of matches and rating are both positive integers, as they are used in calculations.
 
 Match objects include information for location, time, description, status, rating shift, and team scores. Location is a string that is 1 to 50 characters long. Match time is a datetime formatted string and description is an optional, max. 100 character string. The status of the game is an integer with a value of 0, 1, 2, basically an enum representing different game states (0=created, 1=ready to play, 2=played). Rating shift is a nullable integer, which can be set after the game is played, indicating the change in rating for the players involved. Team scores are positive integers, to indicate the amount points each team has accrued during the match.
+
+Season objects include an ID, and a start and end date. The dates need to be valid DateTime strings and the ID an unique integer.
 
 ---
 

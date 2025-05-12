@@ -77,14 +77,19 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
-
-### Players
+### Player
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Username|string(32)|not null or empty string|Users nickname|unique|PRIMARY KEY|
 |NumOfMatches|int|not null|The amount of matches played by the player|default=0|| 
 |Rating|int|not null|The current skill rating of the player|default=1000||
+
+### Season
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Id|int|not null|Season id|unique|PRIMARY KEY|
+|Starting date|DateTime|not null|The starting datetime of season|||
+|End date|DateTime|not null|The end datetime of season|||
 
 ### Match
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
@@ -94,6 +99,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |Time|DateTime|not null|Match starting time in UTC|||
 |Description|string(100)||Match description text|||
 |Status|int|not null, must be 0, 1 or 2|Current match status. 0=upcoming, 1=teams matched, 2=played(results given)|default=0||
+|Season|int||Season the match was played on|||
 |Rating shift|int||Rating shift caused by the game result|||
 |Team1 score|int||Team 1 score (result)|default=0||
 |Team2 score|int||Team 2 score (result)|default=0||
@@ -104,7 +110,7 @@ This is a join table to manage the many-to-many relationship between players and
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Username|string(32)|not null or empty string|Playing user's nickname|ondelete->cascade|FOREIGN KEY|
 |MatchId|int|not null|The id number of the match being linked to|ondelete->cascade|FOREIGN KEY| 
-|Team|int|not null, needs to be 1 or 2 (team 1 or team 2)|The team assigned to the user|||
+|Team|int|not null, needs to be 0, 1 or 2 (unassigned, team 1 or team 2)|The team assigned to the user|||
 
 
 
@@ -151,6 +157,6 @@ This is a join table to manage the many-to-many relationship between players and
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Database design|Juho Bruun|2h| 
+|Database design + edits based on feedback|Juho Bruun|2,5h| 
 |Database design|Niko Mätäsaho|2h| 
 |Database design|Rainer Laaksonen|2h| 

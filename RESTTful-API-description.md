@@ -145,5 +145,6 @@ FACEIT follows rest principles by adhering to the client-server model, providing
 |Writing and researching API Description + edits based on feedback|Juho Bruun|3,5h| 
 |Writing and researching API Description|Niko Mätäsaho|3h| 
 |Writing and researching API Description|Rainer Laaksonen|3h| 
+|Getting familiar with the API description and research|Aleksi Lahti|2h| 
 
  

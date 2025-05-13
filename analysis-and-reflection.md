@@ -57,7 +57,6 @@ Explain how you would improve your RESTful API and your client application. Try 
 <bloquote>
 Rainer Laaksonen
 We were planning on the deployment of the API and also implement a telegram bot as a client for it. These fell short with our time management and would be necessary additions to make the API useful.
-
 As the API contains a generic implementation for any kind of sport/game which includes matchmaking, we could attach a lot of statistic pages to it. The statistics could include comparing players ranks/elo with each other and all kinds of statistics what are collectable from different games/sports, for example leaderboard, win/loss ratio, longest win streak, etc.
 The API could also include different games for users to select. It could serve as a gathered API service for different games match making and leaderboard.
 </bloquote>

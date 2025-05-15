@@ -83,7 +83,7 @@ Discuss in this section the things that you would have done differently if you s
 
 <bloquote>
 Rainer Laaksonen:
-At first we designed the API to be too small, with only match, player and the relation resources. We realized later that the API should support more resources for it to be more versatile.
+At first we designed the API to be too small, with only match, player and the relation resources. We realized later that the API should support more resources for it to be more versatile. To avoid this mistake we should have thought the plan through more thoroughly. This would have saved us from unnecessary steps from later on - but it also gave us a good learning point. I'm sure whenever an API is designed, not all of the features are thought through when it is started to implement and things come as it progresses.
 </bloquote>
 ---
 

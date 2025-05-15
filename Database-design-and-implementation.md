@@ -159,4 +159,5 @@ This is a join table to manage the many-to-many relationship between players and
 |:------: |:----------:|:----------------:|
 |Database design + edits based on feedback|Juho Bruun|2,5h| 
 |Database design|Niko Mätäsaho|2h| 
-|Database design|Rainer Laaksonen|2h| 
+|Database design|Rainer Laaksonen|2h|
+|Study database design|Aleksi Lahti|1h|

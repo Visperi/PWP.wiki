@@ -352,6 +352,6 @@ through these methods, they are also modified in the database and in the interna
 |  Planning, Match resource implementation, writing tests, pylint implementation   | Juho Bruun |        13h         | 
 |              Planning, Schema validation, API tests, URL converters              | Rainer Laaksonen |         8h         | 
 | Planning, Player resource implementation, authentication implementation and tests |  Niko Mätäsaho   |        17h         | 
-|                                                                                  ||                    | 
+| Planning, Setting up dev env, testing API |  Aleksi Lahti  |      5h        |
 
 

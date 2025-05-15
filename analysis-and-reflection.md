@@ -54,6 +54,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 :pencil2: *Write here your text*
+
 <bloquote>
 Rainer Laaksonen
 We were planning on the deployment of the API and also implement a telegram bot as a client for it. These fell short with our time management and would be necessary additions to make the API useful.
@@ -79,6 +80,7 @@ Discuss in this section the things that you would have done differently if you s
 
 
 :pencil2: *Write here your text*
+
 <bloquote>
 Rainer Laaksonen
 At first we designed the API to be too small, with only match, player and the relation resources. We realized later that the API should support more resources for it to be more versatile.
@@ -127,6 +129,7 @@ Make sincere comments about the course. How this course could be improved? What 
 ---
 
 :pencil2: *Write here your text*
+
 <bloquote>Rainer Laaksonen
 Working on this course materials and project provided me with a solid practical knowledge in building and designing APIs using Flask and integrating them with a relational SQLite database. This gave me good base to then design our projects RESTful endpoints for creating players, managing matches, and processing game logic.
 The materials and instructions the course provided were very good and gave a good opportunity for learning.

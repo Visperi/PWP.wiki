@@ -56,7 +56,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 :pencil2: *Write here your text*
 
 <bloquote>
-Rainer Laaksonen
+Rainer Laaksonen:
 We were planning on the deployment of the API and also implement a telegram bot as a client for it. These fell short with our time management and would be necessary additions to make the API useful.
 As the API contains a generic implementation for any kind of sport/game which includes matchmaking, we could attach a lot of statistic pages to it. The statistics could include comparing players ranks/elo with each other and all kinds of statistics what are collectable from different games/sports, for example leaderboard, win/loss ratio, longest win streak, etc.
 The API could also include different games for users to select. It could serve as a gathered API service for different games match making and leaderboard.
@@ -82,7 +82,7 @@ Discuss in this section the things that you would have done differently if you s
 :pencil2: *Write here your text*
 
 <bloquote>
-Rainer Laaksonen
+Rainer Laaksonen:
 At first we designed the API to be too small, with only match, player and the relation resources. We realized later that the API should support more resources for it to be more versatile.
 </bloquote>
 ---
@@ -106,7 +106,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 :pencil2: *Write here your text*
 <bloquote>
-Rainer Laaksonen
+Rainer Laaksonen:
 My part in the project consisted mostly implementing the tests, while also contributing to the design and description of the project. Hardest part was to get the tests running, it required few hours of configuring and setting up the test scripts. After that it was pretty straight forward figuring out the test cases and implementing the tests.
 </bloquote>
 
@@ -130,7 +130,8 @@ Make sincere comments about the course. How this course could be improved? What 
 
 :pencil2: *Write here your text*
 
-<bloquote>Rainer Laaksonen
+<bloquote>
+Rainer Laaksonen:
 Working on this course materials and project provided me with a solid practical knowledge in building and designing APIs using Flask and integrating them with a relational SQLite database. This gave me good base to then design our projects RESTful endpoints for creating players, managing matches, and processing game logic.
 The materials and instructions the course provided were very good and gave a good opportunity for learning.
 </bloquote>

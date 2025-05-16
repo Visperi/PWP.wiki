@@ -62,6 +62,7 @@ As the API contains a generic implementation for any kind of sport/game which in
 The API could also include different games for users to select. It could serve as a gathered API service for different games match making and leaderboard.
 </bloquote>
 <br>
+<br>
 <bloquote>
 Aleksi Lahti: 
 As it many times happens with group projects we fell short of the finish line with the last deliverables. Although were able to deploy a version of the REST API to Azure cloud, it had some major flaws as the
@@ -94,6 +95,7 @@ Rainer Laaksonen:
 At first we designed the API to be too small, with only match, player and the relation resources. We realized later that the API should support more resources for it to be more versatile. To avoid this mistake we should have thought the plan through more thoroughly. This would have saved us from unnecessary steps from later on - but it also gave us a good learning point. I'm sure whenever an API is designed, not all of the features are thought through when it is started to implement and things come as it progresses.
 </bloquote>
 <br>
+<br>
 <bloquote>
 Aleksi Lahti: 
 Being quite familiar with python Django REST framework I was pretty confident on the course at the start of the course. The first few returns went great and I was able to keep on top of the deadlines. But towards the end the time management started slipping. It felt like I had too much time and in the end I/we were not able to deliver a full project. If I would start the project again now, I would probably try to get the MVP project finished as soon as possible with the client and deployment. Then these could have been worked on consistently during the course and even with the timing issues a full project could have been delivered by the deadline.
@@ -122,6 +124,7 @@ Comment where you encountered the main difficulties while doing your project wor
 Rainer Laaksonen:
 My part in the project consisted mostly implementing the tests, while also contributing to the design and description of the project. Hardest part was to get the tests running, it required few hours of configuring and setting up the test scripts. After that it was pretty straight forward figuring out the test cases and implementing the tests.
 </bloquote>
+<br>
 <br>
 <bloquote>
 Aleksi Lahti: 
@@ -152,6 +155,7 @@ Rainer Laaksonen:
 Working on this course materials and project provided me with a solid practical knowledge in building and designing APIs using Flask and integrating them with a relational SQLite database. This gave me good base to then design our projects RESTful endpoints for creating players, managing matches, and processing game logic.
 The materials and instructions the course provided were very good and gave a good opportunity for learning.
 </bloquote>
+<br>
 <br>
 <bloquote>
 Aleksi Lahti: 

@@ -153,7 +153,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 <bloquote>
 Rainer Laaksonen:
-Working on this course materials and project provided me with a solid practical knowledge in building and designing APIs using Flask and integrating them with a relational SQLite database. This gave me good base to then design our projects RESTful endpoints for creating players, managing matches, and processing game logic.
+Working on this course materials and project provided me with a solid practical knowledge in building and designing APIs using Flask and integrating them with a relational SQLite database. This gave me good base to then design our projects RESTful endpoints for creating players, managing matches, and processing game logic. Materials on the deployment of the API were good and it was nice to see some materials on testing, very few courses do have that..
 The materials and instructions the course provided were very good and gave a good opportunity for learning.
 </bloquote>
 <br>

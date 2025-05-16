@@ -120,6 +120,7 @@ Comment where you encountered the main difficulties while doing your project wor
 ---
 
 :pencil2: *Write here your text*
+
 <bloquote>
 Rainer Laaksonen:
 My part in the project consisted mostly implementing the tests, while also contributing to the design and description of the project. Hardest part was to get the tests running, it required few hours of configuring and setting up the test scripts. After that it was pretty straight forward figuring out the test cases and implementing the tests.

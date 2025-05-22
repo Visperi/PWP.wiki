@@ -76,7 +76,7 @@ Also the API has some great expansion potential in terms of statistics and gamif
 
 <details>
 <summary>Niko Mätäsaho</summary>
-<bloquote>
+<blockquote>
 For the REST API, I would implement more control for the resources with query parameters, since currently it is only 
 possible to query all resources within a collection. The query parameters could e.g. give a possibility to query 
 resource collections (matches, players, seasons) within certain timespan or with some field values (e.g. match status). 
@@ -85,7 +85,7 @@ before sending them to clients. Thinking of client applications, I would probabl
 straight on the side of the API. This way the API and "official" client could be on the same host machine and domain, 
 while supporting password based authentication for the browser client and API token authentication for direct API 
 access.
-</bloquote>
+</blockquote>
 </details>
 ---
 

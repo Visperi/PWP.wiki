@@ -70,6 +70,16 @@ database would not persist when the container was restarted, auth doesn’t work
 I firmly believe that with a few more days of work we would have a fully functioning API deployment with persistent data and working authentication. The way we persist the data is an interesting problem from a cost perspective as having a dedicated storage service would be needed for scaling the API but the cost of running that in the cloud would be too large for a free to use API. The client would take a day or two more but the usage potential of this kind of API should be seen through at least on the API side.
 Also the API has some great expansion potential in terms of statistics and gamification features like rewards, level progression, etc. Perhaps a virtual currency for joining games would solve the database cost issue in the long term.
 </bloquote>
+
+Niko Mätäsaho:  
+For the REST API, I would implement more control for the resources with query parameters, since currently it is only 
+possible to query all resources within a collection. The query parameters could e.g. give a possibility to query 
+resource collections (matches, players, seasons) within certain timespan or with some field values (e.g. match status). 
+This improvement could marginally slow down API queries but would give useful tools for filtering the query results 
+before sending them to clients. Thinking of client applications, I would probably want to build a browser client 
+straight on the side of the API. This way the API and "official" client could be on the same host machine and domain, 
+while supporting password based authentication for the browser client and API token authentication for direct API 
+access.  
 ---
 
 ## Lessons learnt
@@ -100,6 +110,14 @@ At first we designed the API to be too small, with only match, player and the re
 Aleksi Lahti: 
 Being quite familiar with python Django REST framework I was pretty confident on the course at the start of the course. The first few returns went great and I was able to keep on top of the deadlines. But towards the end the time management started slipping. It felt like I had too much time and in the end I/we were not able to deliver a full project. If I would start the project again now, I would probably try to get the MVP project finished as soon as possible with the client and deployment. Then these could have been worked on consistently during the course and even with the timing issues a full project could have been delivered by the deadline.
 </bloquote>
+
+Niko Mätäsaho:  
+Resource planning could have been more complete at the beginning of the project, since in the end we needed a few new 
+resources slapped on top of the project. Luckily, even the later resources actually fit our needs and were easy to plan 
+and implement. A client implementation would be something I would focus much earlier, like right after implementing the 
+basis of the API. Now we pretty much didn't have any time to implement the client. For a browser based client, instead 
+of Flask I would consider choosing Django, which comes with a pretty much built-in web client (actually an admin panel, 
+but is capable of handling the resources from web browser and has password authentication system).     
 ---
 
 
@@ -131,6 +149,15 @@ My part in the project consisted mostly implementing the tests, while also contr
 Aleksi Lahti: 
 As earlier stated I was previously familiar with Django REST framework from which the knowledge transferred over quite well to flask.  The biggest issue for me was the deployment side. Gunicorn + flask is a very different toolset from Gradle & NGINX which I’m used to. 
 </bloquote>
+
+Niko Mätäsaho:  
+The most difficult part for me was implementing proper schema validation and error handling. 
+As it turns out, proper date validation would require third party libraries with validation methods recommended in 
+the course (which we chose into our project). The error handling with the REST library is a little bit hacky, since the 
+library is pretty much dead nowadays and doesn't offer very good tools for custom error handling. However, it was 
+possible to implement somewhat good functionality for both error handling and schema validation. Being experienced with 
+Flask, the easiest parts for me were to plan the project structure and factory method based approach. Implementing the 
+authentication system with layered API token access was a challenging, but rather easy and pleasant task for me. 
 ---
 
 ## Comments about the course
@@ -162,13 +189,18 @@ The materials and instructions the course provided were very good and gave a goo
 Aleksi Lahti: 
 I think like this is a great project course, but I feel like I would have benefitted from a shorter duration. I think that would have enable me to work on the course more frequently and led to a better outcome.  The exercises are great apart from the one where we needed to get access to university infrastructure. I think the access should be somehow provided in the assignment or through an automated system instead of requesting it from course staff(Or give an option to complete it with our own Amazon/Azure/google account). I did run into a few broken exercise checkers but those seem to have been fixed. 
 </bloquote>
+
+Niko Mätäsaho:  
+The course is interesting and very teaching even for people already with experience with Flask and REST APIs. 
+In my opinion, the course schedule felt a little too loose. There were a few week total silence breaks between 
+deadlines, and then you had to quickly finish the next implementation deadlines. Otherwise, the course was good.  
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-| Writing analysis and reflection | Rainer Laaksonen | 1h | 
-| Writing analysis and reflection | Aleksi Lahti | 1.5h | 
-|||| 
-|||| 
-|||| 
+|            **Task**             |   **Student**    | **Estimated time** |
+|:-------------------------------:|:----------------:|:------------------:|
+| Writing analysis and reflection | Rainer Laaksonen |         1h         | 
+| Writing analysis and reflection |   Aleksi Lahti   |        1.5h        | 
+| Writing analysis and reflection  |  Niko Mätäsaho   |         2h         | 
+|                                 |                  |                    | 
+|                                 |                  |                    | 
